@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CRUD_NavascaBas.MVVM.Views.MAINVIEW"
+             Title="MAINVIEW">
+    <VerticalStackLayout Padding="20">
+
+        <Button
+        Text="Add Vehicle"
+        Clicked="OnAddVehicle"/>
+
+        <CollectionView x:Name="vehicleList">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+
+                    <Frame BorderColor="Gray">
+
+                        <VerticalStackLayout>
+
+                            <Label Text="{Binding ModelName}" FontSize="18"/>
+                            <Label Text="{Binding assignedDriver}"/>
+                            <Label Text="{Binding IsActive}"/>
+
+                            <HorizontalStackLayout>
+
+                                <Button
+                                Text="Edit"
+                                Clicked="OnEditClicked"
+                                CommandParameter="{Binding Id}"/>
+
+                                <Button
+                                Text="Soft Delete"
+                                Clicked="OnSoftDeleteClicked"
+                                CommandParameter="{Binding Id}"/>
+
+                                <Button
+                                Text="Hard Delete"
+                                Clicked="OnHardDeleteClicked"
+                                CommandParameter="{Binding Id}"/>
+
+                            </HorizontalStackLayout>
+
+                        </VerticalStackLayout>
+
+                    </Frame>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </VerticalStackLayout>
+</ContentPage>
